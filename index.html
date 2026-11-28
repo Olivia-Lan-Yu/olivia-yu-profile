@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olivia (Lan) Yu — Actuarial Leader</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root{
+  --bg:#faf8f5;--warm:#f5f0ea;--card:#ffffff;
+  --accent:#c8956c;--accent-dark:#8b6f4e;
+  --accent-light:rgba(200,149,108,0.10);--accent-glow:rgba(200,149,108,0.20);
+  --text:#2d2a26;--mid:#5a554e;--light:#8a847c;
+  --border:#e8e2da;--rule:#d4ccc2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--rule);border-radius:3px}
+
+/* ═══ Nav ═══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:1.1rem 3rem;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(250,248,245,0.9);backdrop-filter:blur(24px);
+  border-bottom:1px solid transparent;transition:border-color 0.4s;
+}
+nav.scrolled{border-bottom-color:var(--border)}
+.nav-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--accent-dark);letter-spacing:1px}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--light);text-decoration:none;font-size:0.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--text)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1001}
+.hamburger span{width:20px;height:1.5px;background:var(--text);transition:all 0.3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* ═══ Hero ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#faf8f5 0%,#f3ece3 40%,#ede4d8 100%);
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:50%;
+  width:1px;height:80px;background:linear-gradient(to bottom,transparent,var(--accent));
+  animation:heroLine 2s ease 1.6s forwards;opacity:0;
+}
+@keyframes heroLine{to{opacity:1}}
+.hero-inner{text-align:center;max-width:780px;padding:2rem}
+.hero-aspiration{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.05rem,2vw,1.25rem);color:var(--accent-dark);font-weight:500;
+  line-height:1.8;max-width:620px;margin:0 auto 2.5rem;
+  opacity:0;animation:fadeUp 0.8s ease 0.2s forwards;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,7vw,5.2rem);font-weight:700;
+  line-height:1.08;letter-spacing:-1px;
+  margin-bottom:1.2rem;opacity:0;animation:fadeUp 0.8s ease 0.4s forwards;
+}
+.hero h1 .gold{color:var(--accent)}
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.15rem,2.3vw,1.45rem);color:var(--accent-dark);font-weight:500;
+  margin-bottom:2rem;opacity:0;animation:fadeUp 0.8s ease 0.6s forwards;
+}
+.hero-statement{
+  font-size:0.95rem;color:var(--mid);max-width:640px;
+  margin:0 auto 2rem;line-height:2;
+  opacity:0;animation:fadeUp 0.8s ease 0.8s forwards;
+}
+.hero-statement strong{color:var(--text);font-weight:600}
+.hero-creds{
+  display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;
+  margin-bottom:2.5rem;opacity:0;animation:fadeUp 0.8s ease 1s forwards;
+}
+.cred-badge{
+  padding:0.35rem 0.9rem;border-radius:50px;
+  background:rgba(200,149,108,0.08);border:1px solid rgba(200,149,108,0.2);
+  font-family:'JetBrains Mono',monospace;font-size:0.65rem;
+  color:var(--accent-dark);letter-spacing:1.5px;font-weight:500;
+}
+.hero-cta{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.8s ease 1.2s forwards;
+}
+.btn{
+  padding:0.9rem 2.4rem;border-radius:50px;font-size:0.82rem;
+  font-weight:600;text-decoration:none;transition:all 0.3s;
+  cursor:pointer;border:none;font-family:'Inter',sans-serif;letter-spacing:0.5px;
+}
+.btn-gold{background:var(--accent);color:#fff;box-shadow:0 4px 20px var(--accent-glow)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(200,149,108,0.35)}
+.btn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* ═══ Proof Strip ═══ */
+.proof{
+  display:flex;justify-content:center;align-items:center;
+  padding:3rem 2rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--card);
+}
+.proof-item{text-align:center;padding:0 3rem;border-right:1px solid var(--border)}
+.proof-item:last-child{border-right:none}
+.proof-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--accent-dark);line-height:1}
+.proof-label{font-size:0.65rem;color:var(--light);text-transform:uppercase;letter-spacing:2px;margin-top:0.4rem}
+
+/* ═══ Sections shared ═══ */
+section{padding:7rem 2rem}
+.container{max-width:1050px;margin:0 auto}
+.gold-rule{width:40px;height:1.5px;background:var(--accent);margin-bottom:1.5rem}
+.reveal{opacity:0;transform:translateY(35px);transition:all 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.sec-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:0.6rem}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:600;line-height:1.25}
+
+/* ═══ Impact Cards ═══ */
+.impact-section{background:var(--warm)}
+.impact-cards{display:flex;flex-direction:column;gap:1.5rem}
+.impact-card{
+  background:var(--card);border-radius:20px;padding:2.5rem 2.8rem;
+  border:1px solid var(--border);position:relative;overflow:hidden;
+  transition:all 0.4s;
+}
+.impact-card::before{
+  content:'';position:absolute;top:0;left:0;width:3px;height:100%;
+  background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform 0.4s;
+}
+.impact-card:hover::before{transform:scaleY(1)}
+.impact-card:hover{box-shadow:0 12px 40px rgba(200,149,108,0.12);transform:translateY(-2px)}
+.impact-num{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:0.8rem}
+.impact-card h3{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;line-height:1.3;margin-bottom:1.3rem}
+.impact-rows{display:flex;flex-direction:column;gap:0.9rem;margin-bottom:1.2rem}
+.impact-row{display:grid;grid-template-columns:90px 1fr;gap:1rem;align-items:baseline}
+.impact-row-label{
+  font-family:'JetBrains Mono',monospace;font-size:0.6rem;
+  color:var(--accent);letter-spacing:2px;text-transform:uppercase;
+  font-weight:500;padding-top:0.15rem;
+}
+.impact-row-text{font-size:0.88rem;color:var(--mid);line-height:1.7}
+.impact-row-text strong{color:var(--text);font-weight:600}
+.impact-row.result .impact-row-text{color:var(--text);font-weight:500}
+.impact-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1rem}
+.impact-tag{padding:0.3rem 0.8rem;border-radius:50px;background:var(--accent-light);font-size:0.68rem;color:var(--accent-dark);font-weight:600;letter-spacing:0.3px}
+.impact-more{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.72rem;color:var(--accent);font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;cursor:pointer;border:none;background:none;
+  font-family:'Inter',sans-serif;padding:0;transition:color 0.3s;
+}
+.impact-more:hover{color:var(--accent-dark)}
+.impact-more .arr{transition:transform 0.3s}
+.impact-card:hover .impact-more .arr{transform:translateX(5px)}
+
+/* ═══ Modal ═══ */
+.modal-overlay{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(45,42,38,0.55);backdrop-filter:blur(10px);
+  z-index:2000;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.35s;padding:2rem;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--bg);border-radius:24px;padding:3.5rem;
+  max-width:820px;width:100%;max-height:85vh;overflow-y:auto;
+  transform:scale(0.96) translateY(15px);transition:transform 0.35s;
+  position:relative;box-shadow:0 25px 80px rgba(45,42,38,0.2);
+}
+.modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal-close{
+  position:sticky;top:0;float:right;width:36px;height:36px;border-radius:50%;
+  border:1px solid var(--border);background:var(--bg);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;color:var(--light);transition:all 0.3s;z-index:1;
+}
+.modal-close:hover{border-color:var(--accent);color:var(--accent-dark)}
+.modal .mr{width:40px;height:1.5px;background:var(--accent);margin-bottom:1.2rem}
+.modal h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:600;line-height:1.3;margin-bottom:1.5rem}
+.modal .mpq{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.2rem;line-height:1.7;color:var(--accent-dark);
+  border-left:2px solid var(--accent);padding-left:1.5rem;margin-bottom:2rem;
+}
+.modal .mb p{color:var(--mid);font-size:0.92rem;line-height:1.95;margin-bottom:1.2rem}
+.modal .mb strong{color:var(--text);font-weight:600}
+
+/* ═══ Story (compressed 3-beat) ═══ */
+.story-section{background:var(--bg)}
+.story-beats{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem;margin-top:2rem}
+.beat{padding:1.8rem;border-radius:16px;border:1px solid var(--border);background:var(--card);transition:all 0.3s}
+.beat:hover{border-color:var(--accent);box-shadow:0 6px 25px var(--accent-glow)}
+.beat-num{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--accent);letter-spacing:3px;margin-bottom:0.8rem}
+.beat h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:0.8rem;line-height:1.3}
+.beat p{font-size:0.85rem;color:var(--mid);line-height:1.85}
+.beat p strong{color:var(--text);font-weight:600}
+
+/* ═══ Timeline (single) ═══ */
+.career-section{background:var(--warm)}
+.tl{position:relative;padding-left:2.5rem;margin-top:2rem;max-width:750px}
+.tl::before{
+  content:'';position:absolute;left:5px;top:0;width:1px;height:100%;
+  background:linear-gradient(to bottom,var(--accent),var(--border) 80%,transparent);
+}
+.tl-node{position:relative;margin-bottom:0.3rem;cursor:pointer}
+.tl-dot{
+  position:absolute;left:-2.5rem;top:0.3rem;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--rule);transition:all 0.3s;z-index:2;
+}
+.tl-node.active .tl-dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 4px var(--accent-glow)}
+.tl-node:hover .tl-dot{border-color:var(--accent)}
+.tl-header{padding:0.6rem 0}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase}
+.tl-role{font-size:0.9rem;font-weight:700;margin-top:0.1rem;line-height:1.3}
+.tl-co{font-size:0.78rem;color:var(--light)}
+.tl-summary{font-size:0.82rem;color:var(--mid);margin-top:0.2rem;line-height:1.6}
+.tl-panel{max-height:0;overflow:hidden;transition:max-height 0.5s ease}
+.tl-node.active .tl-panel{max-height:800px;padding-bottom:1.5rem}
+.tl-panel-inner{
+  padding:1rem 1.2rem;background:var(--card);border-radius:12px;
+  border:1px solid var(--border);margin-top:0.5rem;
+}
+.tl-panel-inner p{font-size:0.82rem;color:var(--mid);line-height:1.85;margin-bottom:0.6rem}
+.tl-panel-inner p:last-child{margin-bottom:0}
+.tl-highlight{
+  display:inline-block;padding:0.2rem 0.6rem;border-radius:50px;
+  background:var(--accent-light);font-size:0.62rem;color:var(--accent-dark);
+  font-weight:600;letter-spacing:0.5px;margin-top:0.3rem;
+}
+
+/* ═══ Toolkit + Credentials ═══ */
+.toolkit-section{background:var(--bg)}
+.toolkit-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.tabs-bar{display:flex;gap:0.4rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab-btn{
+  padding:0.5rem 1.3rem;border-radius:50px;border:1.5px solid var(--border);
+  background:transparent;color:var(--light);font-size:0.75rem;font-weight:600;
+  cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:0.5px;transition:all 0.3s;
+}
+.tab-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.tab-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab-content{display:none;animation:tabFade 0.35s ease}
+.tab-content.active{display:block}
+@keyframes tabFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.5rem}
+.skill-tag{padding:0.45rem 1rem;border-radius:50px;background:var(--card);border:1px solid var(--border);font-size:0.8rem;color:var(--mid);transition:all 0.3s}
+.skill-tag:hover{border-color:var(--accent);color:var(--accent-dark);background:var(--accent-light)}
+.cred-stack{display:flex;flex-direction:column;gap:1rem}
+.cred-card{
+  background:var(--card);border-radius:14px;padding:1.3rem 1.5rem;
+  border:1px solid var(--border);transition:all 0.3s;display:flex;align-items:center;gap:1.2rem;
+}
+.cred-card:hover{border-color:var(--accent);box-shadow:0 6px 25px var(--accent-glow)}
+.cred-icon{font-size:1.5rem}
+.cred-card h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--accent-dark);line-height:1.2}
+.cred-card p{font-size:0.7rem;color:var(--light);line-height:1.4}
+.education-row{margin-top:1.5rem;padding:1.3rem 1.5rem;background:var(--card);border-radius:14px;border:1px solid var(--border)}
+.education-row h4{font-size:0.92rem;font-weight:700}
+.education-row .edu-sub{font-size:0.8rem;color:var(--accent-dark);font-weight:600}
+.education-row .edu-meta{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--light);margin-top:0.2rem}
+
+/* ═══ Contact ═══ */
+.contact-section{text-align:center;padding-bottom:5rem;background:var(--warm)}
+.contact-seeking{
+  font-size:0.95rem;color:var(--mid);max-width:540px;margin:0 auto 0.5rem;line-height:1.9;
+}
+.contact-seeking strong{color:var(--text);font-weight:600}
+.contact-links{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.contact-link{
+  display:flex;align-items:center;gap:0.6rem;padding:0.85rem 1.5rem;
+  background:var(--card);border:1px solid var(--border);border-radius:50px;
+  color:var(--text);text-decoration:none;font-size:0.82rem;font-weight:500;transition:all 0.3s;
+}
+.contact-link:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 20px var(--accent-glow)}
+.contact-link .ci{width:28px;height:28px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;color:#fff}
+
+/* ═══ Footer ═══ */
+footer{
+  text-align:center;padding:3rem 2rem 2rem;
+  border-top:1px solid var(--border);background:var(--bg);
+}
+.footer-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--accent-dark);margin-bottom:0.3rem}
+.footer-creds{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--light);letter-spacing:2px;margin-bottom:1rem}
+.footer-links{display:flex;justify-content:center;align-items:center;gap:0.8rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.footer-links a{color:var(--mid);text-decoration:none;font-size:0.78rem;transition:color 0.3s}
+.footer-links a:hover{color:var(--accent-dark)}
+.footer-links .sep{color:var(--rule);font-size:0.6rem}
+.footer-copy{font-size:0.62rem;color:var(--rule)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+  .story-beats{grid-template-columns:1fr;gap:1.5rem}
+}
+@media(max-width:768px){
+  nav{padding:0.8rem 1.2rem}
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(250,248,245,0.98);flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  section{padding:4.5rem 1.2rem}
+  .hero h1{font-size:clamp(2.5rem,10vw,3.5rem);letter-spacing:0}
+  .proof{flex-wrap:wrap;gap:1.5rem}
+  .proof-item{border-right:none;padding:0.8rem 1.5rem}
+  .impact-card{padding:2rem 1.5rem}
+  .impact-row{grid-template-columns:1fr;gap:0.2rem}
+  .modal{padding:2rem 1.5rem;border-radius:16px}
+  .toolkit-grid{grid-template-columns:1fr;gap:2.5rem}
+  .tabs-bar{overflow-x:auto;flex-wrap:nowrap;padding-bottom:0.5rem}
+  .story-beats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Olivia Yu</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#impact" onclick="closeNav()">Impact</a></li>
+    <li><a href="#story" onclick="closeNav()">Story</a></li>
+    <li><a href="#career" onclick="closeNav()">Career</a></li>
+    <li><a href="#toolkit" onclick="closeNav()">Toolkit</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ════════ Hero ════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-aspiration">Looking to bring ownership-level thinking to capital, strategy and actuarial leadership &mdash; the same way I brought it to pricing architecture.</p>
+    <h1>Olivia <span class="gold">(Lan) Yu</span></h1>
+    <div class="hero-tagline">From first principles to production. From my expertise to the team&rsquo;s capability.</div>
+    <p class="hero-statement">Designed the complete pricing architecture for Suncorp&rsquo;s AAMI Digital Insurer programme &mdash; taking it from <strong>a blank page to a production system</strong> across three brands &mdash; then ensured the organisation could carry it forward without me.</p>
+    <div class="hero-creds">
+      <span class="cred-badge">FIAA</span>
+      <span class="cred-badge">CERA</span>
+      <span class="cred-badge">CFA &mdash; All Levels Passed</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#impact" class="btn btn-gold">See the Work</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Proof Strip ════════ -->
+<div class="proof">
+  <div class="proof-item"><div class="proof-num" data-target="544" data-suffix="+">0</div><div class="proof-label">Parameters Designed</div></div>
+  <div class="proof-item"><div class="proof-num" data-target="3">0</div><div class="proof-label">Brands Scaled from One Architecture</div></div>
+  <div class="proof-item"><div class="proof-num" data-target="4">0</div><div class="proof-label">Teams Enabled to Operate Independently</div></div>
+  <div class="proof-item"><div class="proof-num" data-target="0" data-suffix="">0</div><div class="proof-label">Redesigns Required for Subsequent Rollouts</div></div>
+</div>
+
+<!-- ════════ Impact ════════ -->
+<section id="impact" class="impact-section">
+  <div class="container">
+    <div class="gold-rule reveal"></div>
+    <div class="sec-label reveal">What I Delivered</div>
+    <div class="sec-title reveal" style="margin-bottom:1rem">Three pieces of work that define how I operate.</div>
+    <p style="color:var(--mid);font-size:0.9rem;margin-bottom:3rem;max-width:580px" class="reveal">Each one started with a problem nobody had picked up yet.</p>
+
+    <div class="impact-cards">
+
+      <div class="impact-card reveal">
+        <div class="impact-num">01</div>
+        <h3>Designing the Pricing Architecture from a Blank Page</h3>
+        <div class="impact-rows">
+          <div class="impact-row">
+            <div class="impact-row-label">Challenge</div>
+            <div class="impact-row-text">AAMI Motor was migrating to a new policy administration system with redesigned product features and customer experience &mdash; but no one had yet defined how premiums would actually be calculated under the new architecture.</div>
+          </div>
+          <div class="impact-row">
+            <div class="impact-row-label">What I Did</div>
+            <div class="impact-row-text">Translated future-state product requirements into the full pricing calculation architecture &mdash; defining formula sequences, component interactions and dependencies from customer inputs through to retail premium, across the entire policy lifecycle.</div>
+          </div>
+          <div class="impact-row result">
+            <div class="impact-row-label">Result</div>
+            <div class="impact-row-text"><strong>127 formula changes, 544 new parameters</strong> across Comprehensive and Third Party. Adopted as the template for all subsequent brand implementations.</div>
+          </div>
+        </div>
+        <div class="impact-tags"><span class="impact-tag">Ownership</span><span class="impact-tag">Systems Design</span><span class="impact-tag">Initiative</span></div>
+        <button class="impact-more" onclick="openModal(0)">Read the full story <span class="arr">&rarr;</span></button>
+      </div>
+
+      <div class="impact-card reveal">
+        <div class="impact-num">02</div>
+        <h3>Two Defects Hiding in the Design</h3>
+        <div class="impact-rows">
+          <div class="impact-row">
+            <div class="impact-row-label">Challenge</div>
+            <div class="impact-row-text">When hire car pricing was redesigned from a percentage-based approach to a standalone model, a hidden interaction violated a core business requirement &mdash; and no one had flagged it. Separately, permanent pricing formulas assumed both sides of the portfolio would migrate at the same time &mdash; they wouldn&rsquo;t.</div>
+          </div>
+          <div class="impact-row">
+            <div class="impact-row-label">What I Did</div>
+            <div class="impact-row-text">Traced the hire car issue through every pricing layer &mdash; found that the riskiest-driver selection was coupling hire car cost to sum insured through main-peril risk costs. Separately designed explicit transitional logic for the migration window, including a renewal repricing process rebuilt from first principles.</div>
+          </div>
+          <div class="impact-row result">
+            <div class="impact-row-label">Result</div>
+            <div class="impact-row-text"><strong>Both resolved before reaching production</strong> &mdash; one through a driver-selection redesign, the other through a documented transitional framework reused across brands.</div>
+          </div>
+        </div>
+        <div class="impact-tags"><span class="impact-tag">Analytical Rigour</span><span class="impact-tag">Proactive Problem Solving</span><span class="impact-tag">Risk Awareness</span></div>
+        <button class="impact-more" onclick="openModal(1)">Read the full story <span class="arr">&rarr;</span></button>
+      </div>
+
+      <div class="impact-card reveal">
+        <div class="impact-num">03</div>
+        <h3>Making the Work Outlast the Project</h3>
+        <div class="impact-rows">
+          <div class="impact-row">
+            <div class="impact-row-label">Challenge</div>
+            <div class="impact-row-text">Complex, person-dependent knowledge concentrated in too few people &mdash; two more brands needed to follow the same path, and the architecture was too intricate for a simple handover.</div>
+          </div>
+          <div class="impact-row">
+            <div class="impact-row-label">What I Did</div>
+            <div class="impact-row-text">Built training materials explaining the why behind each design decision. Created automated Earnix tooling so project setup became reproducible. Codified data-preparation into documented stages. Coached analysts through the logic rather than handing them answers.</div>
+          </div>
+          <div class="impact-row result">
+            <div class="impact-row-label">Result</div>
+            <div class="impact-row-text"><strong>Both subsequent brand rollouts completed without redesign.</strong> The team operates the architecture independently.</div>
+          </div>
+        </div>
+        <div class="impact-tags"><span class="impact-tag">Team Enablement</span><span class="impact-tag">Leadership</span><span class="impact-tag">Strategic Thinking</span></div>
+        <button class="impact-more" onclick="openModal(2)">Read the full story <span class="arr">&rarr;</span></button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal"><button class="modal-close" onclick="closeModal()">&times;</button><div id="modalInner"></div></div>
+</div>
+
+<!-- ════════ Story (compressed) ════════ -->
+<section id="story" class="story-section">
+  <div class="container">
+    <div class="gold-rule reveal"></div>
+    <div class="sec-label reveal">The Approach</div>
+    <div class="sec-title reveal">Learn. Build. Transfer.</div>
+
+    <div class="story-beats">
+      <div class="beat reveal">
+        <div class="beat-num">01 &mdash; LEARN</div>
+        <h3>Go Deep Before You Change Anything</h3>
+        <p>Four months into Pricing, I was asked to build a Tableau dashboard I&rsquo;d never touched. I taught myself over a weekend, reverse-engineered the team&rsquo;s existing dashboards for advanced techniques, and delivered an interactive reconciliation tool that became part of the standard process. That&rsquo;s how I approach every new domain &mdash; <strong>structured self-teaching, immediate application, then targeted questions</strong> where I need expertise.</p>
+      </div>
+      <div class="beat reveal">
+        <div class="beat-num">02 &mdash; BUILD</div>
+        <h3>Design Systems, Not One-Off Solutions</h3>
+        <p>Beyond the pricing architecture, I built the ecosystem around it &mdash; a three-stage simulation-data framework, automated Earnix project generation, metadata-driven SAS processes that <strong>separated business rules from code</strong>, and governance workflows for formula control and pre-live readiness. The goal was always to make the next change easier to implement than the first.</p>
+      </div>
+      <div class="beat reveal">
+        <div class="beat-num">03 &mdash; TRANSFER</div>
+        <h3>Turn Expertise into Team Capability</h3>
+        <p>I ran sharing sessions explaining <strong>why</strong> each design decision was made &mdash; why hire car moved to model-based pricing, why calculation order mattered, why certain discounts were replaced. I worked through problems with analysts rather than solving for them. Today I&rsquo;m re-engineering the Motor simulation process into Databricks &mdash; a ground-up rethink, not a code conversion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Career Timeline ════════ -->
+<section id="career" class="career-section">
+  <div class="container">
+    <div class="gold-rule reveal"></div>
+    <div class="sec-label reveal">Career</div>
+    <div class="sec-title reveal" style="margin-bottom:0.5rem">Progression &amp; Programme Timeline</div>
+
+    <div class="tl reveal" id="tlCareer">
+
+      <div class="tl-node active" onclick="toggleTL(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-date">2025 &ndash; 2026</div>
+          <div class="tl-role">Senior Actuarial Advisor</div>
+          <div class="tl-co">Suncorp Group &mdash; Motor Pricing &amp; Demand</div>
+          <div class="tl-summary">Led the AAMI Digital Insurer from architecture to production. Managed four analysts.</div>
+          <span class="tl-highlight">Digital Insurer Programme Lead</span>
+        </div>
+        <div class="tl-panel"><div class="tl-panel-inner">
+          <p>Defined 544 new pricing parameters across Comprehensive and Third Party. Governed pre-live formula verification across the full pricing estate. Prepared production readiness evidence including annual-formula peer review, implementation communications, and version-controlled comparisons.</p>
+          <p>Built Tableau KPI dashboards and translated model outputs into executive-level narratives for senior management and portfolio committees. Designed transitional pricing logic for the migration window when New Business and Renewals operated on different architectures. Currently re-engineering the Motor simulation process from SAS to Databricks.</p>
+        </div></div>
+      </div>
+
+      <div class="tl-node" onclick="toggleTL(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-date">2024 &ndash; 2025</div>
+          <div class="tl-role">Actuary</div>
+          <div class="tl-co">Suncorp Group &mdash; Motor Pricing &amp; Demand</div>
+          <div class="tl-summary">Demand &amp; elasticity modelling. Designed DI pricing architecture and data infrastructure.</div>
+          <span class="tl-highlight">DI Architecture Design</span>
+        </div>
+        <div class="tl-panel"><div class="tl-panel-inner">
+          <p>Developed and calibrated demand and elasticity models to quantify customer price sensitivity across personal motor lines. Designed and implemented the Digital Insurer in-force renewal repricing and risk cost calibration processes.</p>
+          <p>Translated future-state product requirements into the full pricing calculation architecture &mdash; defining how every premium component would interact within the Digital Insurer framework. Built the three-stage simulation-data framework for downstream modelling teams.</p>
+        </div></div>
+      </div>
+
+      <div class="tl-node" onclick="toggleTL(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-date">2024</div>
+          <div class="tl-role">Senior Analyst</div>
+          <div class="tl-co">Suncorp Group &mdash; Motor Pricing &amp; Demand</div>
+          <div class="tl-summary">Operated the full pricing pipeline. Documented processes that became the DI redesign baseline.</div>
+        </div>
+        <div class="tl-panel"><div class="tl-panel-inner">
+          <p>Operated the Motor pricing and optimisation ecosystem across SAS, Python and Earnix &mdash; running policy simulations, setting optimisation constraints, managing pricing scenarios and implementing price changes. The operational documentation created during this period became the foundation for the entire Digital Insurer pricing redesign.</p>
+        </div></div>
+      </div>
+
+      <div class="tl-node" onclick="toggleTL(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-date">2023</div>
+          <div class="tl-role">Actuarial Graduate &mdash; Specialty Lines Reserving</div>
+          <div class="tl-co">QBE Insurance</div>
+          <div class="tl-summary">Quarterly valuations across Trade Credit, Surety, Aviation and run-off portfolios.</div>
+        </div>
+        <div class="tl-panel"><div class="tl-panel-inner">
+          <p>Prepared quarterly and half-yearly actuarial valuations. Investigated the financial impact of rising insolvency rates, inflation and interest rate movements on the Trade Credit portfolio, recommending reserve adjustments. Developed SAS automation to streamline data processing across valuation cycles.</p>
+        </div></div>
+      </div>
+
+      <div class="tl-node" onclick="toggleTL(this)">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div class="tl-date">2021 &ndash; 2022</div>
+          <div class="tl-role">Actuarial Intern</div>
+          <div class="tl-co">Swiss Re &bull; Deloitte &bull; Munich Re</div>
+          <div class="tl-summary">International breadth &mdash; pricing, reinsurance, consulting and 95% efficiency gains via automation.</div>
+        </div>
+        <div class="tl-panel"><div class="tl-panel-inner">
+          <p><strong>Swiss Re:</strong> Built CPT modules and templates for critical illness premium rate adequacy testing. Refined Python data pipelines.</p>
+          <p><strong>Deloitte:</strong> Constructed claim development triangles (Chain Ladder, BF) for IBNR, UPR, ULAE and URR calculations. Tested VBA logic for IFRS 17 PAA models.</p>
+          <p><strong>Munich Re:</strong> Independently conducted SOA checks for seven insurance companies. Developed VBA-SQL automation improving SOA checking efficiency by 95%.</p>
+        </div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Toolkit + Credentials ════════ -->
+<section id="toolkit" class="toolkit-section">
+  <div class="container">
+    <div class="gold-rule reveal"></div>
+    <div class="sec-label reveal">Technical</div>
+    <div class="sec-title reveal" style="margin-bottom:2.5rem">Toolkit &amp; Credentials</div>
+    <div class="toolkit-grid reveal">
+      <div>
+        <div class="tabs-bar">
+          <button class="tab-btn active" data-tab="actuarial">Actuarial</button>
+          <button class="tab-btn" data-tab="programming">Programming</button>
+          <button class="tab-btn" data-tab="platforms">Platforms</button>
+          <button class="tab-btn" data-tab="languages">Languages</button>
+        </div>
+        <div class="tab-content active" data-tab="actuarial">
+          <div class="skill-tags">
+            <span class="skill-tag">Demand Modelling</span><span class="skill-tag">Elasticity Models</span>
+            <span class="skill-tag">Premium Optimisation</span><span class="skill-tag">Risk Cost Calibration</span>
+            <span class="skill-tag">Reserving (IBNR / BF / CL)</span>
+            <span class="skill-tag">Reinsurance</span><span class="skill-tag">Stochastic Modelling</span>
+          </div>
+        </div>
+        <div class="tab-content" data-tab="programming">
+          <div class="skill-tags">
+            <span class="skill-tag">SAS</span><span class="skill-tag">Python</span>
+            <span class="skill-tag">R</span><span class="skill-tag">SQL</span>
+            <span class="skill-tag">Excel VBA</span><span class="skill-tag">dbt</span>
+          </div>
+        </div>
+        <div class="tab-content" data-tab="platforms">
+          <div class="skill-tags">
+            <span class="skill-tag">Earnix</span><span class="skill-tag">Databricks</span>
+            <span class="skill-tag">Tableau</span><span class="skill-tag">Duck Creek</span>
+            <span class="skill-tag">Excel (Advanced)</span>
+          </div>
+        </div>
+        <div class="tab-content" data-tab="languages">
+          <div class="skill-tags">
+            <span class="skill-tag">English (Fluent)</span><span class="skill-tag">Mandarin (Native)</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cred-stack">
+          <div class="cred-card"><div class="cred-icon">&#127942;</div><div><h4>FIAA</h4><p>Fellow, Institute of Actuaries of Australia</p></div></div>
+          <div class="cred-card"><div class="cred-icon">&#128737;</div><div><h4>CERA</h4><p>Chartered Enterprise Risk Actuary</p></div></div>
+          <div class="cred-card"><div class="cred-icon">&#128200;</div><div><h4>CFA Level III Passed</h4><p>All three levels cleared on first attempt</p></div></div>
+        </div>
+        <div class="education-row">
+          <h4>Actuarial Studies &amp; Commerce</h4>
+          <div class="edu-sub">University of New South Wales</div>
+          <div class="edu-meta">2018 &ndash; 2022 &ensp;&middot;&ensp; GPA 89/100 &ensp;&middot;&ensp; Scientia Scholar &ensp;&middot;&ensp; Dean's List</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Contact ════════ -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="gold-rule reveal" style="margin-left:auto;margin-right:auto"></div>
+    <div class="sec-title reveal" style="margin-bottom:0.8rem">Let&rsquo;s Talk</div>
+    <p class="contact-seeking reveal">Ready to bring the same ownership to <strong>capital, strategy and actuarial leadership</strong> &mdash; with the depth to back it up.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:olivia.lan.yu@outlook.com" class="contact-link"><span class="ci">&#9993;</span>olivia.lan.yu@outlook.com</a>
+      <a href="tel:+61435118950" class="contact-link"><span class="ci">&#9742;</span>0435 118 950</a>
+      <a href="https://www.linkedin.com/in/olivia-lan-yu" target="_blank" class="contact-link"><span class="ci">in</span>LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ Footer ════════ -->
+<footer>
+  <div class="footer-name">Olivia (Lan) Yu</div>
+  <div class="footer-creds">FIAA &ensp;&middot;&ensp; CERA &ensp;&middot;&ensp; CFA</div>
+  <div class="footer-links">
+    <a href="mailto:olivia.lan.yu@outlook.com">olivia.lan.yu@outlook.com</a>
+    <span class="sep">&middot;</span>
+    <a href="tel:+61435118950">0435 118 950</a>
+    <span class="sep">&middot;</span>
+    <a href="https://www.linkedin.com/in/olivia-lan-yu" target="_blank">LinkedIn</a>
+  </div>
+  <div class="footer-copy">&copy; 2026</div>
+</footer>
+
+<script>
+var stories = [
+  {
+    title: 'Designing the Pricing Architecture from a Blank Page',
+    quote: 'The architecture I designed months before production became the foundation for the entire release &mdash; and was later adopted as the template across Motor, Home and Niche product teams.',
+    body: '<p>When AAMI\'s Digital Insurer programme moved from requirements into design, the pricing calculation architecture did not exist. The product team had defined the redesigned Motor features and the new customer experience under the Digital Insurer platform. No one had yet determined <strong>how premiums would actually be calculated</strong> &mdash; the formula sequence, the component interactions, the dependencies between options, discounts, statutory charges and optimisation inputs.</p>' +
+      '<p>I took that on. Working from the product requirements, I designed the full premium calculation architecture spanning the entire lifecycle: customer and policy inputs, risk-model components, technical cost, product options and their interactions, every discount and loading, campaign treatment, optimisation margin, commission, statutory charges, retail premium, and renewal migration logic. For each product change &mdash; Hire Car moving to model-based pricing, Windscreen Excess removal, Voluntary Excess repositioning, the new Nominated Driver option &mdash; I decomposed the specific formula work required and traced how each change flowed through downstream components.</p>' +
+      '<p>The resulting architecture contained <strong>127 formula changes and 544 new parameters</strong> across Comprehensive and Third Party. It became the foundation for the entire AAMI release, and was subsequently adopted as the template for the Suncorp, GIO, Home and Niche product implementations.</p>'
+  },
+  {
+    title: 'Two Defects Hiding in the Design',
+    quote: 'A correct model can still produce wrong results when the assumptions connecting it to the rest of the system no longer hold.',
+    body: '<p>The first problem surfaced during a compliance check after hire car pricing was redesigned from a percentage-based approach to a standalone model. The business requirement was clear: hire car cost should be independent of the customer-selected sum insured, because the benefit is priced on vehicle market value. When I tested it, the hire car cost jumped at certain sum insured levels.</p>' +
+      '<p>Sum insured was not a direct input to the hire car model. I traced the calculation through every layer of the pricing process and found an indirect dependency: the hire car cost used the riskiest driver on the policy, identified by whoever generated the highest <strong>main-peril</strong> risk cost. Main-peril costs were affected by sum insured. Change the sum insured, and you could change which driver was selected, which changed the age feeding into the hire car model, which changed the output. The end-to-end pricing design was inconsistent with the business requirement, even though the hire car model itself was correct.</p>' +
+      '<p>I raised it immediately with leadership and the modelling team. We were about to build optimisation and impact analysis on top of that design &mdash; leaving it unresolved would have embedded the inconsistency through the rest of the pricing process. We ultimately changed the driver-selection logic so that hire car uses its own riskiest-driver definition.</p>' +
+      '<p>The second class of problems was structural. During the Digital Insurer migration, New Business moved to the new platform before Renewals. The permanent pricing formulas were designed for the future state where both NB and RN operate on the same system &mdash; but during the transition window, they would be on <strong>different pricing architectures</strong>. I identified that applying permanent logic during transition would produce incorrect prices. I separated the code into permanent logic and explicit migration-period logic for campaign discounts, premium baselines, demand benchmarks, and the renewal repricing process &mdash; with clear naming conventions distinguishing migration-period code from permanent code. For renewal repricing, I redesigned the approach from first principles: converting renewal data into the equivalent new business format, running it through the new pricing scenarios, reverse-engineering the optimisation margin, and reconstructing the required scenarios. The redesigned process was validated, documented and shared for reuse.</p>'
+  },
+  {
+    title: 'Making the Work Outlast the Project',
+    quote: 'Leadership is not solving the difficult problem yourself. It is making sure the knowledge and capability stay with the team after you step away.',
+    body: '<p>By the time the AAMI implementation stabilised, two more brands needed to follow the same path. The architecture was complex, the tooling was new, and the knowledge of <strong>why</strong> each design decision had been made was largely concentrated in too few people.</p>' +
+      '<p>I could have stayed central to every implementation. Instead, I invested in making the work transferable. I developed training materials using process diagrams, worked examples and visual comparisons that explained the business logic behind each formula change &mdash; not just the steps, but the reasoning. I built automated tooling for the Earnix pricing platform so that creating a complete pricing project became a reproducible, documented build rather than a manual exercise. I codified the data-preparation process into three explicit stages with supporting documentation.</p>' +
+      '<p>During the subsequent brand implementations, I made myself available as a technical point of contact, but deliberately worked through the logic with analysts rather than handing them answers. The goal was for them to understand how to solve the next problem independently, not just the current one.</p>' +
+      '<p>Both subsequent brand implementations proceeded without redesign. The team could operate from the architecture, tooling and documentation I had put in place. That transition &mdash; from individual expertise to organisational capability &mdash; is what I consider the most important outcome of my time on this programme.</p>'
+  }
+];
+
+function openModal(i){
+  var s=stories[i];
+  document.getElementById('modalInner').innerHTML=
+    '<div class="mr"></div><h2>'+s.title+'</h2><div class="mpq">'+s.quote+'</div><div class="mb">'+s.body+'</div>';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+// Nav
+window.addEventListener('scroll',function(){document.querySelector('nav').classList.toggle('scrolled',window.scrollY>50)});
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open');document.getElementById('hamburger').classList.toggle('active')}
+function closeNav(){document.getElementById('navLinks').classList.remove('open');document.getElementById('hamburger').classList.remove('active')}
+
+// Timeline
+function toggleTL(node){
+  var col=node.parentElement;
+  var wasActive=node.classList.contains('active');
+  col.querySelectorAll('.tl-node').forEach(function(n){n.classList.remove('active')});
+  if(!wasActive) node.classList.add('active');
+}
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+    var t=btn.getAttribute('data-tab');
+    document.querySelectorAll('.tab-content').forEach(function(c){c.classList.toggle('active',c.getAttribute('data-tab')===t)});
+  });
+});
+
+// Scroll reveal
+var ro=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el)});
+
+// Proof counters
+var proofDone=false;
+var proofObs=new IntersectionObserver(function(entries){
+  if(proofDone)return;
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      proofDone=true;
+      document.querySelectorAll('.proof-num[data-target]').forEach(function(el){countUp(el)});
+    }
+  });
+},{threshold:0.5});
+proofObs.observe(document.querySelector('.proof'));
+
+function countUp(el){
+  var target=parseFloat(el.dataset.target),suffix=el.dataset.suffix||'';
+  if(target===0){el.textContent='0'+suffix;return}
+  var dur=target>100?2000:1500,start=performance.now();
+  (function tick(now){
+    var p=Math.min((now-start)/dur,1),eased=1-Math.pow(1-p,3);
+    el.textContent=Math.round(target*eased)+suffix;
+    if(p<1)requestAnimationFrame(tick);
+  })(start);
+}
+</script>
+
+</body>
+</html>
